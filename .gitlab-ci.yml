@@ -1,0 +1,21 @@
+stages:
+  - deploy
+
+deploy:
+  stage: deploy
+  image: alpine:latest
+  variables:
+    SSH_PRIVATE_KEY: $SSH_PRIVATE_KEY
+    HOST: $SSH_HOST
+    USER: bitnami
+    REMOTE_SCRIPT: "/home/bitnami/deploy_en-ae_website.sh"
+  before_script:
+    - apk add --no-cache openssh-client
+    - mkdir -p -m 0700 ~/.ssh
+    - echo "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id_rsa
+    - chmod 600 ~/.ssh/id_rsa
+    - echo -e "Host *\n\tStrictHostKeyChecking no\n\n" > ~/.ssh/config
+  script:
+    - ssh -o StrictHostKeyChecking=no -i ~/.ssh/id_rsa $USER@$HOST "bash $REMOTE_SCRIPT"
+  only:
+    - main

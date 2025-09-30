@@ -1,0 +1,5 @@
+"User-agent: *
+Disallow: 
+
+Sitemap:https://waterandshark.com/sitemap.xml
+"
